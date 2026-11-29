@@ -157,6 +157,121 @@ class ServerTests(unittest.TestCase):
             )
         )
 
+    def assert_navigation_links(self, body):
+        navigation = re.search(
+            r"<nav\b[^>]*>(.*?)</nav>",
+            body,
+            re.IGNORECASE | re.DOTALL,
+        )
+        self.assertIsNotNone(navigation)
+        navigation_body = navigation.group(1)
+        labels = (
+            "기본 홈",
+            "기본 해시 테이블",
+            "선형 탐지 홈",
+            "선형 탐지 테이블",
+        )
+        paths = ("/", "/table", "/linear", "/linear/table")
+
+        for label, path in zip(labels, paths):
+            with self.subTest(label=label):
+                self.assertIn(label, navigation_body)
+                self.assertIn(f'href="{path}"', navigation_body)
+
+    def test_linear_homepage_shows_form_and_navigation(self):
+        status, _, body = self.request("/linear")
+
+        self.assertEqual(status, 200)
+        self.assertRegex(body, re.compile(r"<form\b", re.IGNORECASE))
+        self.assertRegex(body, re.compile(r'name=["\']url["\']', re.IGNORECASE))
+        self.assertIn('action="/linear/shorten"', body)
+        self.assert_navigation_links(body)
+
+    def test_linear_shorten_and_expand_routes(self):
+        status, _, body = self.request(
+            "/linear/shorten",
+            method="POST",
+            form={"url": "https://google.com"},
+        )
+
+        self.assertEqual(status, 200)
+        self.assertIn(f"{self.base_url}/linear/s/0", body)
+        self.assert_navigation_links(body)
+
+        status, headers, _ = self.request("/linear/s/0")
+
+        self.assertEqual(status, 302)
+        self.assertEqual(headers.get("Location"), "https://google.com")
+
+        status, _, body = self.request("/linear/s/unknown")
+
+        self.assertEqual(status, 404)
+        self.assert_navigation_links(body)
+
+    def test_default_and_linear_shorteners_have_independent_codes(self):
+        default_status, _, default_body = self.request(
+            "/shorten",
+            method="POST",
+            form={"url": "https://example.com/default"},
+        )
+        linear_status, _, linear_body = self.request(
+            "/linear/shorten",
+            method="POST",
+            form={"url": "https://example.com/linear"},
+        )
+
+        self.assertEqual(default_status, 200)
+        self.assertEqual(linear_status, 200)
+        self.assertIn(f"{self.base_url}/0", default_body)
+        self.assertIn(f"{self.base_url}/linear/s/0", linear_body)
+
+    def test_linear_table_shows_probe_slots_horner_details_and_navigation(self):
+        urls = (
+            "https://naver.com",
+            "https://google.com",
+            "https://yonsei.ac.kr",
+            "https://github.com",
+        )
+        for url in urls:
+            self.request(
+                "/linear/shorten",
+                method="POST",
+                form={"url": url},
+            )
+
+        status, _, body = self.request("/linear/table")
+
+        self.assertEqual(status, 200)
+        bucket_labels = re.findall(
+            r"(?:버킷|bucket)\s*([0-7])\b",
+            body,
+            re.IGNORECASE,
+        )
+        self.assertCountEqual(bucket_labels, [str(index) for index in range(8)])
+        self.assert_navigation_links(body)
+
+        expected_buckets = (
+            (3, "https://google.com", "3"),
+            (4, "https://naver.com", "4"),
+            (5, "https://yonsei.ac.kr", "3\\s*→\\s*4\\s*→\\s*5"),
+            (6, "https://github.com", "5\\s*→\\s*6"),
+        )
+        for bucket_index, url, probe_sequence in expected_buckets:
+            with self.subTest(bucket=bucket_index, url=url):
+                bucket = re.search(
+                    rf"(?:버킷|bucket)\s*{bucket_index}\b(.*?)"
+                    rf"(?=(?:버킷|bucket)\s*[0-7]\b|$)",
+                    body,
+                    re.IGNORECASE | re.DOTALL,
+                )
+                self.assertIsNotNone(bucket)
+                self.assertIn(url, bucket.group(1))
+                self.assertRegex(bucket.group(1), re.compile(probe_sequence))
+                self.assertRegex(
+                    bucket.group(1),
+                    re.compile(r"<details\b", re.IGNORECASE),
+                )
+
 
 if __name__ == "__main__":
     unittest.main()
