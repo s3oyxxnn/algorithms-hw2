@@ -3,10 +3,12 @@ import unittest
 from src.hash_table import HashTable
 
 
-class HashTableTests(unittest.TestCase):
+class CommonHashTableTests:
+    table_class = None
+
     # SPEC 6절: 빈 테이블에서 키를 조회하면 KeyError가 발생한다.
     def test_lookup_in_empty_table_raises_key_error(self):
-        table = HashTable()
+        table = self.table_class()
 
         with self.assertRaises(KeyError):
             _ = table["missing"]
@@ -25,7 +27,7 @@ class HashTableTests(unittest.TestCase):
         self.assertEqual(bucket_index(urls[0]), 3)
         self.assertEqual(bucket_index(urls[1]), 3)
 
-        table = HashTable(capacity=capacity)
+        table = self.table_class(capacity=capacity)
         table[urls[0]] = "yonsei"
         table[urls[1]] = "google"
 
@@ -34,7 +36,7 @@ class HashTableTests(unittest.TestCase):
 
     # SPEC 6절: 같은 키를 다시 넣으면 값만 바뀌고 항목 수는 그대로다.
     def test_setting_same_key_updates_value_without_increasing_length(self):
-        table = HashTable()
+        table = self.table_class()
         table["key"] = "first"
 
         table["key"] = "updated"
@@ -44,7 +46,7 @@ class HashTableTests(unittest.TestCase):
 
     # SPEC 6절: capacity=8, max_load=0.75에서 7번째 항목을 넣으면 16으로 확장된다.
     def test_seventh_item_doubles_capacity_and_preserves_existing_items(self):
-        table = HashTable(capacity=8, max_load=0.75)
+        table = self.table_class(capacity=8, max_load=0.75)
         items = [(f"key-{index}", f"value-{index}") for index in range(7)]
 
         for key, value in items[:6]:
@@ -58,6 +60,10 @@ class HashTableTests(unittest.TestCase):
         for key, value in items:
             with self.subTest(key=key):
                 self.assertEqual(table[key], value)
+
+
+class HashTableTests(CommonHashTableTests, unittest.TestCase):
+    table_class = HashTable
 
     # SPEC 6절: max_load=None이면 항목 수가 버킷 수를 넘어도 확장하지 않는다.
     def test_none_max_load_disables_growth(self):
