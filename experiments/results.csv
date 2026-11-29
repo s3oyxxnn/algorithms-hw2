@@ -1,0 +1,8 @@
+load_factor,success_experimental,success_theoretical,failure_experimental,failure_theoretical
+0.25,1.122,1.125,0.2504,0.25
+0.5,1.2528,1.25,0.507,0.5
+1,1.5041,1.5,0.983,1
+1.5,1.7596,1.75,1.4971,1.5
+2,2.01,2.0,2.0082,2
+3,2.4797,2.5,2.9626,3
+4,2.9843,3.0,4.004,4

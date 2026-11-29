@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+<title>체이닝 해시 테이블 탐색 비용</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="400" y="22" text-anchor="middle" font-family="sans-serif" font-size="16">체이닝 해시 테이블 탐색 비용</text>
+<line x1="75" y1="435.00" x2="770" y2="435.00" stroke="#dddddd"/>
+<text x="65" y="439.00" text-anchor="end" font-family="sans-serif" font-size="11">0.0</text>
+<line x1="75" y1="355.00" x2="770" y2="355.00" stroke="#dddddd"/>
+<text x="65" y="359.00" text-anchor="end" font-family="sans-serif" font-size="11">0.9</text>
+<line x1="75" y1="275.00" x2="770" y2="275.00" stroke="#dddddd"/>
+<text x="65" y="279.00" text-anchor="end" font-family="sans-serif" font-size="11">1.8</text>
+<line x1="75" y1="195.00" x2="770" y2="195.00" stroke="#dddddd"/>
+<text x="65" y="199.00" text-anchor="end" font-family="sans-serif" font-size="11">2.6</text>
+<line x1="75" y1="115.00" x2="770" y2="115.00" stroke="#dddddd"/>
+<text x="65" y="119.00" text-anchor="end" font-family="sans-serif" font-size="11">3.5</text>
+<line x1="75" y1="35.00" x2="770" y2="35.00" stroke="#dddddd"/>
+<text x="65" y="39.00" text-anchor="end" font-family="sans-serif" font-size="11">4.4</text>
+<line x1="75" y1="35" x2="75" y2="435" stroke="black"/>
+<line x1="75" y1="435" x2="770" y2="435" stroke="black"/>
+<text x="422.5" y="482" text-anchor="middle" font-family="sans-serif" font-size="13">적재율 α</text>
+<text x="18" y="235" transform="rotate(-90 18 235)" text-anchor="middle" font-family="sans-serif" font-size="13">평균 비교 노드 수</text>
+<line x1="75.00" y1="435" x2="75.00" y2="440" stroke="black"/>
+<text x="75.00" y="455" text-anchor="middle" font-family="sans-serif" font-size="11">0.25</text>
+<line x1="121.33" y1="435" x2="121.33" y2="440" stroke="black"/>
+<text x="121.33" y="455" text-anchor="middle" font-family="sans-serif" font-size="11">0.5</text>
+<line x1="214.00" y1="435" x2="214.00" y2="440" stroke="black"/>
+<text x="214.00" y="455" text-anchor="middle" font-family="sans-serif" font-size="11">1</text>
+<line x1="306.67" y1="435" x2="306.67" y2="440" stroke="black"/>
+<text x="306.67" y="455" text-anchor="middle" font-family="sans-serif" font-size="11">1.5</text>
+<line x1="399.33" y1="435" x2="399.33" y2="440" stroke="black"/>
+<text x="399.33" y="455" text-anchor="middle" font-family="sans-serif" font-size="11">2</text>
+<line x1="584.67" y1="435" x2="584.67" y2="440" stroke="black"/>
+<text x="584.67" y="455" text-anchor="middle" font-family="sans-serif" font-size="11">3</text>
+<line x1="770.00" y1="435" x2="770.00" y2="440" stroke="black"/>
+<text x="770.00" y="455" text-anchor="middle" font-family="sans-serif" font-size="11">4</text>
+<polyline points="75.00,333.10 121.33,321.22 214.00,298.40 306.67,275.20 399.33,252.46 584.67,209.80 770.00,163.97" fill="none" stroke="#1f77b4" stroke-width="2"/>
+<circle cx="75.00" cy="333.10" r="3.5" fill="#1f77b4"/>
+<circle cx="121.33" cy="321.22" r="3.5" fill="#1f77b4"/>
+<circle cx="214.00" cy="298.40" r="3.5" fill="#1f77b4"/>
+<circle cx="306.67" cy="275.20" r="3.5" fill="#1f77b4"/>
+<circle cx="399.33" cy="252.46" r="3.5" fill="#1f77b4"/>
+<circle cx="584.67" cy="209.80" r="3.5" fill="#1f77b4"/>
+<circle cx="770.00" cy="163.97" r="3.5" fill="#1f77b4"/>
+<polyline points="75.00,332.83 121.33,321.48 214.00,298.77 306.67,276.07 399.33,253.36 584.67,207.95 770.00,162.55" fill="none" stroke="#1f77b4" stroke-width="2" stroke-dasharray="7 5"/>
+<polyline points="75.00,412.26 121.33,388.96 214.00,345.73 306.67,299.04 399.33,252.62 584.67,165.94 770.00,71.36" fill="none" stroke="#d62728" stroke-width="2"/>
+<circle cx="75.00" cy="412.26" r="3.5" fill="#d62728"/>
+<circle cx="121.33" cy="388.96" r="3.5" fill="#d62728"/>
+<circle cx="214.00" cy="345.73" r="3.5" fill="#d62728"/>
+<circle cx="306.67" cy="299.04" r="3.5" fill="#d62728"/>
+<circle cx="399.33" cy="252.62" r="3.5" fill="#d62728"/>
+<circle cx="584.67" cy="165.94" r="3.5" fill="#d62728"/>
+<circle cx="770.00" cy="71.36" r="3.5" fill="#d62728"/>
+<polyline points="75.00,412.30 121.33,389.59 214.00,344.18 306.67,298.77 399.33,253.36 584.67,162.55 770.00,71.73" fill="none" stroke="#d62728" stroke-width="2" stroke-dasharray="7 5"/>
+<line x1="615" y1="45" x2="640" y2="45" stroke="#1f77b4" stroke-width="2"/>
+<circle cx="627.5" cy="45" r="3.5" fill="#1f77b4"/>
+<text x="647" y="49" font-family="sans-serif" font-size="11">성공 실험</text>
+<line x1="615" y1="65" x2="640" y2="65" stroke="#1f77b4" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="647" y="69" font-family="sans-serif" font-size="11">성공 이론</text>
+<line x1="615" y1="85" x2="640" y2="85" stroke="#d62728" stroke-width="2"/>
+<circle cx="627.5" cy="85" r="3.5" fill="#d62728"/>
+<text x="647" y="89" font-family="sans-serif" font-size="11">실패 실험</text>
+<line x1="615" y1="105" x2="640" y2="105" stroke="#d62728" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="647" y="109" font-family="sans-serif" font-size="11">실패 이론</text>
+</svg>
