@@ -2,16 +2,21 @@ from urllib.parse import urlsplit
 
 from src.base62 import encode
 from src.hash_table import HashTable
+from src.linear_probing import LinearProbingTable
 
 
 class URLShortener:
     def __init__(self, table_type="chaining", capacity=8, max_load=0.75):
-        if table_type != "chaining":
-            raise ValueError("현재는 chaining 테이블만 사용할 수 있습니다.")
+        if table_type == "chaining":
+            table_class = HashTable
+        elif table_type == "linear":
+            table_class = LinearProbingTable
+        else:
+            raise ValueError("table_type은 chaining 또는 linear여야 합니다.")
 
         self.table_type = table_type
-        self._url_to_code = HashTable(capacity=capacity, max_load=max_load)
-        self._code_to_url = HashTable(capacity=capacity, max_load=max_load)
+        self._url_to_code = table_class(capacity=capacity, max_load=max_load)
+        self._code_to_url = table_class(capacity=capacity, max_load=max_load)
         self._next_id = 0
 
     def shorten(self, url):
